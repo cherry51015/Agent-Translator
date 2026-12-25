@@ -8,7 +8,12 @@ of your document and leaves everything else where it was.
 
 It uses three AI agents, runs on free models, and can also work offline with no account at all.
 
-![The home page of Agent Translator](docs/home.jpg)
+### ▶ [Try it live: agent-translator.onrender.com](https://agent-translator.onrender.com)
+
+No sign-up and no key needed. Pick a sample document, choose a language and press **Translate**.
+The first visit can take about a minute, because the free server sleeps when nobody is using it.
+
+[![The home page of Agent Translator](docs/home.jpg)](https://agent-translator.onrender.com)
 
 **Jump to:** [What it does](#what-it-does) · [Meet the agents](#meet-the-three-agents) ·
 [Try it](#try-it-in-five-minutes) · [The website](#the-website) ·
@@ -107,13 +112,14 @@ Never commit your `.env` file. Git already ignores it in this project.
 
 ## The website
 
-I also made a website, so you can use the translator without the command line:
+I also made a website, so you can use the translator without the command line. It is live at
+[agent-translator.onrender.com](https://agent-translator.onrender.com). To run it on your own computer:
 
 ```
 uvicorn agent_translator.web:app
 ```
 
-Open http://localhost:8000. You can:
+Then open http://localhost:8000. On the website you can:
 
 - **Explore an example.** Point at a paragraph to find its partner, or at a term to see it on both pages.
 - **Click a flower.** A honey bee flies to it, it blooms, and you see what that agent really did.
@@ -125,7 +131,8 @@ The website runs on my free key, so I set limits: 60 paragraphs and 6,000 charac
 offline model takes over. On your own computer, put `OWNER_MODE=1` in `.env` to turn the limits off.
 Uploaded files are deleted after about an hour, the next time someone opens the page.
 
-To put it online, `render.yaml` has the settings for [Render](https://render.com).
+It is hosted on [Render](https://render.com), and `render.yaml` has the settings. Every push to `main`
+updates the live site.
 
 ## Choose a model
 
@@ -258,4 +265,3 @@ the new words into the same places. Pictures, colours and tables are never touch
 
 - Translate the words inside pictures and charts.
 - Measure translation quality against a single plain prompt, with real scores.
-- Put the website online.
