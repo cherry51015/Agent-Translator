@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Translator</title>
+<meta name="description" content="Three AI agents translate your Word document and keep its formatting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1c1 9 6 14 15 15-9 1-14 6-15 15-1-9-6-14-15-15C10 15 15 10 16 1z' fill='%231F3B2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@800&family=Archivo:wdth,wght@100..125,400..900&family=Cormorant:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#translate">Skip to the translator</a>
+
+<header class="nav">
+  <a class="mark" href="#top" aria-label="Agent Translator, top of page">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1c1 9 6 14 15 15-9 1-14 6-15 15-1-9-6-14-15-15C10 15 15 10 16 1z"/></svg>
+    <span>Agent Translator</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#example">Example</a>
+    <a href="#agents">Agents</a>
+    <a href="https://github.com/cherry51015/Agent-Translator">GitHub</a>
+  </nav>
+  <a class="pill" href="#translate">Translate a file</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="word" id="word" aria-hidden="true"><span>TRANSLATE</span></p>
+  <div class="intro">
+    <h1>New words,<br><em>same page</em></h1>
+    <p>Three AI agents translate your Word document. Its tables, bold words and footnotes stay where you put them.</p>
+    <div class="languages" role="group" aria-label="Example language" data-languages></div>
+  </div>
+  <svg class="garden" id="garden" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</section>
+
+<section class="example" id="example">
+  <div class="head">
+    <h2>One article, <em>two languages</em></h2>
+    <p>Point at or tap a paragraph to find its partner, or a glossary term to see it everywhere.</p>
+    <div class="languages" role="group" aria-label="Example language" data-languages></div>
+  </div>
+  <div id="example-view" class="compare" aria-live="polite"></div>
+  <p class="note" id="example-note"></p>
+</section>
+
+<section class="agents" id="agents">
+  <h2>Three agents, <em>three different jobs</em></h2>
+  <p class="hint">They work one after another. Click a flower to see what that agent did in the example above.</p>
+  <ol>
+    <li>
+      <button type="button" class="agent" data-agent="glossary" aria-expanded="false" aria-controls="work-glossary" aria-label="Glossary: show its work">
+        <svg viewBox="-150 -230 300 330" aria-hidden="true"></svg>
+      </button>
+      <h3>Glossary</h3>
+      <p>Reads the document first and fixes how names and key terms are translated, so they never drift.</p>
+      <div class="work" id="work-glossary" hidden></div>
+    </li>
+    <li>
+      <button type="button" class="agent" data-agent="translator" aria-expanded="false" aria-controls="work-translator" aria-label="Translator: show its work">
+        <svg viewBox="-150 -230 300 330" aria-hidden="true"></svg>
+      </button>
+      <h3>Translator</h3>
+      <p>Translates each part with those terms. Python checks that every tag and number survived.</p>
+      <div class="work" id="work-translator" hidden></div>
+    </li>
+    <li>
+      <button type="button" class="agent" data-agent="reviewer" aria-expanded="false" aria-controls="work-reviewer" aria-label="Reviewer: show its work">
+        <svg viewBox="-150 -230 300 330" aria-hidden="true"></svg>
+      </button>
+      <h3>Reviewer</h3>
+      <p>Compares each paragraph with the original. Mistakes go back to the translator, and what stays disputed is listed.</p>
+      <div class="work" id="work-reviewer" hidden></div>
+    </li>
+  </ol>
+</section>
+
+<section class="translate" id="translate">
+  <div class="desk">
+    <form id="form">
+      <h2>Your document, <em>in bloom</em></h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".docx" required>
+        <strong id="file-name">Drop a .docx here</strong>
+        <span id="file-hint">or choose a file, in English, up to 14 short paragraphs</span>
+      </label>
+      <div class="row">
+        <label class="field">Translate into
+          <select id="target"></select>
+        </label>
+        <button class="pill solid" id="start">Translate</button>
+      </div>
+      <details id="key-box">
+        <summary>Longer document? Use your own free Groq key</summary>
+        <label class="field">Groq key
+          <input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="gsk_…">
+        </label>
+        <p>Your key is used for this one document and is not saved. <a href="https://console.groq.com/keys">Get a free key</a></p>
+      </details>
+      <p class="privacy">The text is sent to Groq for translation. Your files are deleted from this site after about an hour. Please don't upload private documents.</p>
+    </form>
+    <div class="flower">
+      <p id="status" role="status">The daisy fills with petals as your document is translated.</p>
+      <svg id="progress-flower" viewBox="-300 -240 600 550" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <div id="result" hidden>
+    <div class="result-head">
+      <h3 id="result-title"></h3>
+      <a class="pill solid" id="download">Download the document</a>
+    </div>
+    <p id="result-note"></p>
+    <p class="simple">This page shows a simplified view. The Word file keeps the original fonts, page layout, headers and footnotes.</p>
+    <div id="result-view" class="compare"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Built with CrewAI and open-weight models.</p>
+  <a href="https://github.com/cherry51015/Agent-Translator">Source on GitHub</a>
+</footer>
+<script type="module" src="app.js?v=2"></script>
+</body>
+</html>

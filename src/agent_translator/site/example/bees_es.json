@@ -1,0 +1,532 @@
+{
+ "original": [
+  {
+   "kind": "title",
+   "runs": [
+    {
+     "text": "How Honey Bees Find Flowers",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ],
+   "align": "center"
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "A ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "honey bee",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " (",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "Apis mellifera",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": ") does not see a garden the way we do. It cannot see red, but it can see ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "ultraviolet light",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": ", which is invisible to people.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "runs": [
+    {
+     "text": "Signs on the petals",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "Many flowers carry patterns that show up only in ultraviolet light. These ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "nectar guides",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " work like the lights on a runway: they lead the bee ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "straight",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": " to the nectar.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "runs": [
+    {
+     "text": "A map made of movement",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "A ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "forager",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " that finds good flowers flies back to the hive and performs the ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "waggle dance",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": ". The other bees follow her in the dark and learn ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "where",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": " to fly.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "rows": [
+    [
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Angle of the dance",
+          "bold": true,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Direction of the flowers from the sun",
+          "bold": false,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Length of the waggle",
+          "bold": true,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Distance to the flowers",
+          "bold": false,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "The Austrian scientist Karl von Frisch worked out what the dance means. In ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "1973",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " he shared a ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "Nobel Prize",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " for his discoveries.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "translated": [
+  {
+   "kind": "title",
+   "runs": [
+    {
+     "text": "Cómo las abejas melíferas encuentran las flores",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ],
+   "align": "center"
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "Una ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "abeja melífera (",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": "Apis mellifera",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": ") no ve un jardín de la manera en que lo hacemos nosotros. No puede ver el rojo, pero puede ver ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "luz ultravioleta",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": ", que es invisible para las personas.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "runs": [
+    {
+     "text": "Señales en los pétalos",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "Muchas flores presentan patrones que solo se manifiestan con luz ultravioleta. Estas ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "guías de néctar",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " funcionan como las luces de una pista de aterrizaje: guían a la abeja ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "directamente",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": " hacia el néctar.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "runs": [
+    {
+     "text": "Un mapa hecho de movimiento",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "Una ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "abeja recolectora",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " que encuentra buenas flores vuela de vuelta a la ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "colmena",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " y realiza el ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "baile de la cola",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": ". Las otras abejas la siguen en la oscuridad y aprenden ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "dónde",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": " volar.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "rows": [
+    [
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Ángulo del baile",
+          "bold": true,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Dirección de las flores respecto al sol",
+          "bold": false,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Longitud del vaivén",
+          "bold": true,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Distancia a las flores",
+          "bold": false,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "El científico austriaco Karl von Frisch descifró el significado del baile. En ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "1973",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " compartió un ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "Premio Nobel",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " por sus descubrimientos.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "glossary": {
+  "Honey Bees": "abejas melíferas",
+  "honey bee": "abeja melífera",
+  "Apis mellifera": "Apis mellifera",
+  "ultraviolet light": "luz ultravioleta",
+  "nectar guides": "guías de néctar",
+  "forager": "abeja recolectora",
+  "hive": "colmena",
+  "waggle dance": "baile de la cola",
+  "Karl von Frisch": "Karl von Frisch",
+  "Nobel Prize": "Premio Nobel"
+ },
+ "corrections": [],
+ "untranslated": [],
+ "check": [],
+ "review_stopped": false,
+ "before": {
+  "tables": 1,
+  "images": 0,
+  "footnote marks": 0,
+  "endnote marks": 0,
+  "links": 0,
+  "aligned paragraphs": 1,
+  "bold characters": 111,
+  "italic characters": 27,
+  "paragraphs with text": 11,
+  "words": 142
+ },
+ "after": {
+  "tables": 1,
+  "images": 0,
+  "footnote marks": 0,
+  "endnote marks": 0,
+  "links": 0,
+  "aligned paragraphs": 1,
+  "bold characters": 138,
+  "italic characters": 31,
+  "paragraphs with text": 11,
+  "words": 150
+ },
+ "language": "Spanish",
+ "model": "qwen/qwen3.8-27b",
+ "pictures": {}
+}

@@ -23,7 +23,7 @@ def test_complete_translation(paper, tmp_path, fake_chat):
 
 
 def test_quota_pause_then_resume_does_not_repeat_work(paper, tmp_path, fake_chat, monkeypatch):
-    monkeypatch.setattr("agent_translator.translator.BATCH_CHARACTERS", 30)
+    monkeypatch.setattr(fake_chat, "batch_characters", 30)
 
     def stop(call, texts, out):
         if call == 3:
@@ -100,6 +100,7 @@ def test_unchanged_prose_fails_but_a_citation_is_allowed():
 def test_offline_model_that_copies_headings_is_asked_again(paper, tmp_path):
     class Offline:
         name, model, keeps_markup, tokens = "argos", "en-es", False, 0
+        batch_characters = 3500
 
         def translate_plain(self, texts):
             return [t if t[0].isupper() else "minúscula " + t for t in texts]
@@ -107,6 +108,28 @@ def test_offline_model_that_copies_headings_is_asked_again(paper, tmp_path):
     report = run(paper, tmp_path / "out.docx", Offline())
     assert "Minúscula source text" not in report.failed
     assert Document(tmp_path / "out.docx").paragraphs[1].text.startswith("Minúscula")
+
+
+def test_estimates_are_counted_across_a_resume(paper, tmp_path):
+    class Offline:
+        name, model, keeps_markup, tokens = "argos", "en-hi", False, 0
+        batch_characters = 30
+        calls, stop_at = 0, 3
+
+        def translate_plain(self, texts):
+            self.calls += 1
+            if self.calls == self.stop_at:
+                raise KeyboardInterrupt
+            return [f"zz {len(t)} 92 zz" for t in texts]
+
+    whole = run(paper, tmp_path / "a.docx", type("Steady", (Offline,), {"stop_at": 0})()).estimated_tags
+    with pytest.raises(KeyboardInterrupt):
+        run(paper, tmp_path / "b.docx", Offline())
+    assert (
+        run(paper, tmp_path / "b.docx", type("Steady", (Offline,), {"stop_at": 0})()).estimated_tags
+        == whole
+        > 0
+    )
 
 
 def test_original_is_never_overwritten(paper, fake_chat):

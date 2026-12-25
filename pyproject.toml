@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "click>=8.1",
+    "crewai>=1.15,<2",
     "ctranslate2>=4.4",
     "python-docx>=1.1.2",
     "python-dotenv>=1.0",
@@ -14,7 +15,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+web = ["fastapi>=0.115", "python-multipart>=0.0.18", "uvicorn>=0.30"]
+dev = ["agent-translator[web]", "pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
 agent-translator = "agent_translator.cli:cli"
@@ -28,6 +30,7 @@ packages = ["src/agent_translator"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning:crewai"]
 
 [tool.ruff]
 line-length = 110

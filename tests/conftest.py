@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -32,16 +34,32 @@ def paper(tmp_path):
 
 
 class FakeChat:
-    """Stands in for a hosted model. ``edit`` can damage a reply."""
+    """Stands in for a hosted model, behind the real CrewAI crew.
+
+    ``edit`` can damage a translation, ``answer`` plays the glossary, review and correct tasks.
+    """
 
     name, model, keeps_markup, tokens = "fake", "fake-1", True, 0
+    batch_characters = 3500
 
-    def __init__(self, edit=None):
-        self.edit, self.calls = edit, []
+    def __init__(self, edit=None, answer=None):
+        self.edit, self.answer, self.calls, self.glossaries = edit, answer, [], []
 
-    def translate(self, texts, source, target):
+    def chat(self, messages):
+        system, user = messages[0]["content"], messages[-1]["content"]
+        data, _ = json.JSONDecoder().raw_decode(user.split("DATA: ", 1)[1])
+        if "texts" in data:
+            return json.dumps(self.translate(data["texts"], data["glossary"]))
+        job = "glossary" if "Terminologist" in system else "review" if "reviewer of" in system else "correct"
+        return json.dumps(self.answer(job, data) if self.answer else {})
+
+    def translate(self, texts, glossary):
+        self.glossaries.append(glossary)
         self.calls.append(dict(texts))
-        out = {k: v.replace("The ", "La ").replace(" the ", " el ") + " ñ" for k, v in texts.items()}
+        out = {
+            k: v.replace("Chapter", "Capítulo").replace("The ", "La ").replace(" the ", " el ") + " ñ"
+            for k, v in texts.items()
+        }
         return self.edit(len(self.calls), texts, out) if self.edit else out
 
 

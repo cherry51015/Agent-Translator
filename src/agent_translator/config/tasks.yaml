@@ -1,0 +1,68 @@
+# WHAT each agent has to do. "agent" says who does the task.
+# {data} is the text to work on. Keep it at the end of the description.
+#
+# Every task answers in JSON, because the Python code reads the answer.
+
+glossary_task:
+  agent: glossary_agent
+  description: >-
+    Choose the few terms, never more than {limit}, whose translation must be the same everywhere:
+    names of people, places and works, and technical terms of the field.
+    Skip ordinary words, publishers, and words or abbreviations that only appear in
+    bibliographic references. Keep a name unchanged if {target} readers would expect that.
+
+    The data has "frequent", phrases that recur in the document, and "opening",
+    the first part of the document.
+
+    DATA: {data}
+  expected_output: >-
+    Only a JSON object that maps each term, exactly as written in the document,
+    to its {target} translation.
+
+translate_task:
+  agent: translator_agent
+  description: >-
+    Translate every value in "texts" from {source} to {target}, from its first word to its
+    last. Do not leave any part in {source}, not even a single "the". Also translate
+    labels in capital letters, and words such as Figure or Table before a number. Only names, scientific
+    names and bibliographic references may stay as they are.
+
+    Tags such as <g1>...</g1> mark formatting. Keep each pair around the words that
+    carry the same meaning, even if the word order changes. Tags such as <x1/> stand
+    for footnote marks and images. Keep each one exactly once, in the matching place.
+    Never nest, drop or invent tags.
+
+    Use the translations in "glossary", inflected as the grammar requires.
+    "before" is the text just before this part. It is only context: do not translate it.
+
+    DATA: {data}
+  expected_output: >-
+    Only a JSON object with the same keys as "texts" and the translations as values.
+
+review_task:
+  agent: reviewer_agent
+  description: >-
+    Compare each source with its translation. Look for: wrong meaning, a word mistaken
+    for another, missing or added content, text left in {source}, wrong names or numbers,
+    glossary terms not followed (normal inflection is fine), and broken grammar.
+
+    Do not report style or valid alternatives. Bibliographic references may stay in the
+    original language. Ignore tags such as <g1> and <x1/>.
+
+    DATA: {data}
+  expected_output: >-
+    Only a JSON object. For each item with a real mistake, map its key to an object with
+    "wrong" (the wrong words, copied from the translation), "right" (what they should be) and
+    "why" (one sentence in {source}, at most 20 words, with no thinking aloud). Leave out correct items.
+    If everything is correct, return an empty JSON object.
+
+correct_task:
+  agent: translator_agent
+  description: >-
+    A reviewer found a problem in each of these translations. Fix the problem, translate any
+    word that is still in {source}, and change nothing else. If the reviewer is mistaken, return the translation unchanged.
+    Keep every tag such as <g1>...</g1> and <x1/> exactly once, on the matching words.
+
+    DATA: {data}
+  expected_output: >-
+    Only a JSON object that maps each key to the full corrected translation.

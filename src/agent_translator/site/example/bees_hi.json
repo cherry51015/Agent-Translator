@@ -1,0 +1,529 @@
+{
+ "original": [
+  {
+   "kind": "title",
+   "runs": [
+    {
+     "text": "How Honey Bees Find Flowers",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ],
+   "align": "center"
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "A ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "honey bee",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " (",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "Apis mellifera",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": ") does not see a garden the way we do. It cannot see red, but it can see ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "ultraviolet light",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": ", which is invisible to people.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "runs": [
+    {
+     "text": "Signs on the petals",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "Many flowers carry patterns that show up only in ultraviolet light. These ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "nectar guides",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " work like the lights on a runway: they lead the bee ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "straight",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": " to the nectar.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "runs": [
+    {
+     "text": "A map made of movement",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "A ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "forager",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " that finds good flowers flies back to the hive and performs the ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "waggle dance",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": ". The other bees follow her in the dark and learn ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "where",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": " to fly.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "rows": [
+    [
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Angle of the dance",
+          "bold": true,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Direction of the flowers from the sun",
+          "bold": false,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Length of the waggle",
+          "bold": true,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "Distance to the flowers",
+          "bold": false,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "The Austrian scientist Karl von Frisch worked out what the dance means. In ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "1973",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " he shared a ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "Nobel Prize",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " for his discoveries.",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "translated": [
+  {
+   "kind": "title",
+   "runs": [
+    {
+     "text": "हनी बीज़ फूलों को कैसे खोजते हैं",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ],
+   "align": "center"
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "एक ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "हनी बी (",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": "Apis mellifera",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": ") बगीचा उसी तरह नहीं देखती जैसा हम देखते हैं। यह लाल नहीं देख सकती, लेकिन यह ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "अल्ट्रावायलेट प्रकाश",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " देख सकती है, जो लोगों के लिए अदृश्य है।",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "runs": [
+    {
+     "text": "पंखुड़ियों पर संकेत",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "कई फूल ऐसे पैटर्न रखते हैं जो केवल अल्ट्रावायलेट प्रकाश में दिखते हैं। ये ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "मधुर मार्गदर्शक",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " रनवे की लाइटों की तरह काम करते हैं: वे मधुमक्खी को ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "सीधे",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": " नेकटर तक ले जाते हैं।",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "runs": [
+    {
+     "text": "गति से बना मानचित्र",
+     "bold": false,
+     "italic": false,
+     "color": "#1F3B2E"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "एक ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "खोजकर्ता",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " जो अच्छे फूलों को पाता है, छत्ता की ओर वापस उड़ता है और ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "वागल डांस",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " करता है। अन्य मधुमक्खियाँ अंधेरे में उसका अनुसरण करती हैं और सीखती हैं ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "कहाँ",
+     "bold": false,
+     "italic": true
+    },
+    {
+     "text": " उड़ना है।",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "rows": [
+    [
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "डांस का कोण",
+          "bold": true,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "सूर्य से फूलों की दिशा",
+          "bold": false,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "वागल की लंबाई",
+          "bold": true,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "paragraphs": [
+       {
+        "kind": "text",
+        "runs": [
+         {
+          "text": "फूलों की दूरी",
+          "bold": false,
+          "italic": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "kind": "text",
+   "runs": [
+    {
+     "text": "ऑस्ट्रियाई वैज्ञानिक कार्ल वॉन फ्रिश ने डांस का अर्थ समझा। ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "१९७३",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " में उन्होंने अपनी खोजों के लिए ",
+     "bold": false,
+     "italic": false
+    },
+    {
+     "text": "नोबेल पुरस्कार",
+     "bold": true,
+     "italic": false
+    },
+    {
+     "text": " प्राप्त किया।",
+     "bold": false,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "glossary": {
+  "Honey Bees": "हनी बीज़",
+  "Honey Bee": "हनी बी",
+  "Apis mellifera": "Apis mellifera",
+  "ultraviolet": "अल्ट्रावायलेट",
+  "nectar guides": "मधुर मार्गदर्शक",
+  "waggle dance": "वागल डांस",
+  "Austrian": "ऑस्ट्रियाई",
+  "Karl von Frisch": "कार्ल वॉन फ्रिश",
+  "Nobel Prize": "नोबेल पुरस्कार",
+  "1973": "१९७३"
+ },
+ "corrections": [
+  {
+   "source": "The Austrian scientist Karl von Frisch worked out what the dance means. In 1973 he shared a Nobel Prize for his discoveries.",
+   "draft": "ऑस्ट्रियाई वैज्ञानिक कार्ल वॉन फ्रिश ने डांस का अर्थ समझा। १९७३ में उन्होंने अपनी खोजों के लिए नोबेल पुरस्कार साझा किया।",
+   "final": "ऑस्ट्रियाई वैज्ञानिक कार्ल वॉन फ्रिश ने डांस का अर्थ समझा। १९७३ में उन्होंने अपनी खोजों के लिए नोबेल पुरस्कार प्राप्त किया।",
+   "problem": "\"साझा किया\" should be \"प्राप्त किया\": The phrase means he received the Nobel Prize, not that he shared it."
+  }
+ ],
+ "untranslated": [],
+ "check": [],
+ "review_stopped": false,
+ "before": {
+  "tables": 1,
+  "images": 0,
+  "footnote marks": 0,
+  "endnote marks": 0,
+  "links": 0,
+  "aligned paragraphs": 1,
+  "bold characters": 111,
+  "italic characters": 27,
+  "paragraphs with text": 11,
+  "words": 142
+ },
+ "after": {
+  "tables": 1,
+  "images": 0,
+  "footnote marks": 0,
+  "endnote marks": 0,
+  "links": 0,
+  "aligned paragraphs": 1,
+  "bold characters": 102,
+  "italic characters": 22,
+  "paragraphs with text": 11,
+  "words": 147
+ },
+ "language": "Hindi",
+ "model": "openai/gpt-oss-120b",
+ "pictures": {}
+}

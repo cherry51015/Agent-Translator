@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from dotenv import find_dotenv, load_dotenv
 from . import __version__
 from .document import structure
 from .languages import resolve
-from .providers import SERVICES, Paused, ProviderError, make_provider
+from .providers import SERVICES, ChatProvider, Paused, ProviderError, make_provider
 from .translator import translate_file
 
 
@@ -40,21 +41,47 @@ def cli():
 )
 @click.option("-m", "--model", help="Use another model from a hosted provider.")
 @click.option("--url", help="Use another OpenAI-compatible address.")
-def translate(document, target, source, output, provider, model, url):
+@click.option("--review-model", help="Let a different model do the review.")
+@click.option(
+    "--glossary",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    help='JSON file of terms you insist on: {"seer": "vidente"}.',
+)
+@click.option("--single-pass", is_flag=True, help="Skip the glossary and review. Uses fewer requests.")
+def translate(document, target, source, output, provider, model, url, review_model, glossary, single_pass):
     """Translate DOCUMENT. Run the same command again to resume."""
     if document.suffix.lower() != ".docx":
         raise click.ClickException("Only .docx files are supported.")
     source, target = resolve(source), resolve(target)
     output = output or Path("output") / f"{document.stem}_{target[0].lower().replace(' ', '_')}.docx"
 
-    def show(done, total):
-        click.echo(f"  {done}/{total} paragraphs")
+    def show(stage, done, total):
+        click.echo(f"  {done}/{total} paragraphs {stage}")
 
     try:
         engine = make_provider(provider, source, target, model, url, say=click.echo)
         where = "on this computer" if engine.name in ("argos", "ollama") else "text is sent to this service"
         click.echo(f"{source[0]} to {target[0]} with {engine.name} ({engine.model}; {where})")
-        report = translate_file(document, output, engine, source, target, show)
+        reviewer = None
+        if engine.keeps_markup and not single_pass:
+            click.echo("Agents: glossary, translator, reviewer")
+            if review_model:
+                reviewer = ChatProvider(engine.name, review_model, url)
+        elif review_model or glossary:
+            raise click.ClickException(
+                "--glossary and --review-model need a hosted or Ollama model and no --single-pass."
+            )
+        report = translate_file(
+            document,
+            output,
+            engine,
+            source,
+            target,
+            show,
+            agents=not single_pass,
+            reviewer=reviewer,
+            glossary=read_glossary(glossary),
+        )
     except Paused as e:
         click.echo(f"Paused: {e}\nProgress is saved. Run the same command later to continue.", err=True)
         sys.exit(3)
@@ -62,6 +89,14 @@ def translate(document, target, source, output, provider, model, url):
         raise click.ClickException(str(e)) from e
 
     show_comparison(report.before, report.after)
+    if report.glossary:
+        saved = output.with_name(output.stem + ".glossary.json")
+        saved.write_text(json.dumps(report.glossary, ensure_ascii=False, indent=2), encoding="utf-8")
+        click.echo(
+            f"\nGlossary: {len(report.glossary)} terms in {saved}. Edit it and pass it with --glossary."
+        )
+    if report.corrected:
+        click.echo(f"The reviewer had {report.corrected} paragraphs corrected.")
     if report.estimated_tags:
         click.echo(f"{report.estimated_tags} formatting or footnote positions were estimated.")
     if report.lost_formats:
@@ -76,7 +111,26 @@ def translate(document, target, source, output, provider, model, url):
             click.echo(f"  - {text[:80]}", err=True)
         click.echo(f"Incomplete file: {output}. Run again to retry only those.", err=True)
         sys.exit(2)
+    if report.paused:
+        click.echo(
+            f"\nTranslated, but the review paused: {report.paused}\n"
+            f"Usable file: {output}. Run the same command later to finish the review.",
+            err=True,
+        )
+        sys.exit(3)
     click.echo(f"\nDone: {output}")
+
+
+def read_glossary(path) -> dict[str, str]:
+    if path is None:
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except ValueError as e:
+        raise ValueError(f"{path} is not valid JSON: {e}") from e
+    if not isinstance(data, dict) or not all(isinstance(v, str) for v in data.values()):
+        raise ValueError(f"{path} must map each term to its translation.")
+    return data
 
 
 @cli.command()

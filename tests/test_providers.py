@@ -1,5 +1,3 @@
-import json
-
 import pytest
 import requests
 
@@ -52,21 +50,28 @@ def groq(monkeypatch):
 
 
 def ask(provider):
-    return provider.translate({"1": "Hello"}, "English", "Hindi")
+    return provider.chat([{"role": "user", "content": "Hello"}])
 
 
 def test_successful_request(groq):
-    provider = groq(Reply(content='```json\n{"1": "नमस्ते"}\n```'))
-    assert ask(provider) == {"1": "नमस्ते"}
+    provider = groq(Reply(content="नमस्ते"))
+    assert ask(provider) == "नमस्ते"
     url, sent = provider.session.sent[0]
     assert url == "https://api.groq.com/openai/v1/chat/completions"
-    assert json.loads(sent["json"]["messages"][1]["content"]) == {"1": "Hello"}
+    assert sent["json"]["messages"] == [{"role": "user", "content": "Hello"}]
     assert provider.tokens == 5
 
 
+def test_groq_reasoning_leaves_room_for_the_translation(groq):
+    provider = groq(Reply(content="a"))
+    ask(provider)
+    body = provider.session.sent[0][1]["json"]
+    assert body["reasoning_effort"] == "low" and body["max_completion_tokens"] == 5000
+
+
 def test_short_rate_limit_waits_as_told(groq):
-    provider = groq(Reply(429, headers={"retry-after": "7"}), Reply(content='{"1": "a"}'))
-    assert ask(provider) == {"1": "a"}
+    provider = groq(Reply(429, headers={"retry-after": "7"}), Reply(content="a"))
+    assert ask(provider) == "a"
     assert provider.waits == [8]
 
 
@@ -99,6 +104,11 @@ def test_cut_off_and_oversized_requests(groq):
             ask(groq(reply))
 
 
+def test_empty_reply_is_not_an_answer(groq):
+    with pytest.raises(BadReply):
+        ask(groq(Reply(content="")))
+
+
 def test_missing_key_explains_the_free_options(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     with pytest.raises(ProviderError, match="argos"):
@@ -112,6 +122,19 @@ def test_auto_prefers_a_key_that_is_set(monkeypatch):
 
 
 def test_replies_with_reasoning_or_nonsense():
-    assert parse_reply('<think>{"1": "no"}</think>{"1": "yes"}') == {"1": "yes"}
+    assert parse_reply('```json\n<think>{"1": "no"}</think>{"1": "yes"}') == {"1": "yes"}
     with pytest.raises(BadReply):
         parse_reply("Sorry, I cannot do that.")
+
+
+def test_qwen_on_groq_asks_for_short_replies(groq):
+    provider = groq(Reply(content="a"))
+    small = ChatProvider("groq", "qwen/qwen3.8-27b", session=provider.session)
+    ask(small)
+    assert provider.session.sent[0][1]["json"]["max_completion_tokens"] <= 1000
+    assert small.batch_characters < provider.batch_characters
+
+
+def test_a_request_that_is_too_large_is_split_instead_of_pausing(groq):
+    with pytest.raises(TooLong):
+        ask(groq(Reply(429, text="Request too large for model: output tokens per minute")))

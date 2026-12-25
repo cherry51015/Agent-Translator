@@ -1,0 +1,15 @@
+# Deploys the demo website on Render: New > Blueprint, then choose this repository.
+services:
+  - type: web
+    name: agent-translator
+    runtime: python
+    plan: free
+    buildCommand: pip install ".[web]"
+    # Render passes the visitor's address on in a header, which the daily limits need.
+    startCommand: uvicorn agent_translator.web:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /api/info
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: GROQ_API_KEY
+        sync: false # Render asks for it; never write it here

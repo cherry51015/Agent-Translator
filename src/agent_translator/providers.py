@@ -17,6 +17,7 @@ from pathlib import Path
 import requests
 
 ARGOS_INDEX = "https://raw.githubusercontent.com/argosopentech/argospm-index/main/index.json"
+QWEN_REPLY = 900  # tokens; Groq allows Qwen 1,000 a minute and refuses requests that could need more
 LONGEST_WAIT = 90  # seconds; a longer wait means a daily limit, so pause instead
 
 
@@ -66,52 +67,47 @@ SERVICES = {
     "ollama": Service("http://localhost:11434/v1", "qwen3:4b", None, "https://ollama.com/download"),
 }
 
-PROMPT = """You are a professional {source} to {target} translator.
-You receive a JSON object. Translate every value and return a JSON object with the same keys.
-
-Rules:
-- Return only the JSON object.
-- Translate completely. Never summarise, shorten, explain or add anything.
-- Keep the register of the original. Keep numbers, citations and proper names accurate.
-- Tags such as <g1>...</g1> mark formatting. Keep each pair around the words that carry the
-  same meaning, even if the word order changes. Never nest, drop or invent them.
-- Tags such as <x1/> stand for footnote marks and images. Keep each exactly once, in the
-  matching position."""
-
 
 class ChatProvider:
     """Any OpenAI-compatible chat endpoint."""
 
     keeps_markup = True
+    batch_characters = 3500
 
-    def __init__(self, name, model=None, url=None, session=None, sleep=time.sleep):
+    def __init__(self, name, model=None, url=None, session=None, sleep=time.sleep, key=None):
         service = SERVICES[name]
         self.name = name
         self.model = model or service.model
         self.url = (url or service.url).rstrip("/")
-        self.key = os.getenv(service.key_name, "") if service.key_name else ""
+        self.key = key or (os.getenv(service.key_name, "") if service.key_name else "")
         self.session = session or requests.Session()
         self.sleep = sleep
         self.tokens = 0
+        self.small_replies = name == "groq" and "qwen" in self.model
+        if self.small_replies:
+            self.batch_characters = 1200
         if service.key_name and not self.key:
             raise ProviderError(
                 f"{service.key_name} is not set. Get a free key at {service.signup} "
                 "and put it in a .env file, or use --provider argos, which needs no key."
             )
 
-    def translate(self, texts: dict[str, str], source: str, target: str) -> dict[str, str]:
-        reply = self._ask(PROMPT.format(source=source, target=target), json.dumps(texts, ensure_ascii=False))
-        return parse_reply(reply)
-
-    def _ask(self, system: str, user: str, attempts: int = 4) -> str:
+    def chat(self, messages: list[dict], attempts: int = 4) -> str:
+        """Send a conversation to the model and return its answer."""
+        if isinstance(messages, str):
+            messages = [{"role": "user", "content": messages}]
         body = {
             "model": self.model,
             "temperature": 0.2,
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
+            "messages": [{"role": m["role"], "content": m["content"]} for m in messages],
         }
+        if self.name == "groq" and "gpt-oss" in self.model:
+            # Its hidden thinking counts as part of the reply. With the default settings it can
+            # use up the whole reply and leave no room for the translation.
+            body["reasoning_effort"] = "low"
+            body["max_completion_tokens"] = 5000
+        if self.small_replies:
+            body["max_completion_tokens"] = QWEN_REPLY
         headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
         problem = ""
         for attempt in range(attempts):
@@ -136,11 +132,16 @@ class ChatProvider:
                         choice = data["choices"][0]
                         if choice.get("finish_reason") == "length":
                             raise TooLong("the reply was cut off")
-                        return choice["message"].get("content") or ""
+                        answer = choice["message"].get("content")
+                        if not answer:
+                            raise BadReply("the reply was empty")
+                        return answer
                     problem = f"no answer: {detail}"
                 elif r.status_code == 413:
                     raise TooLong(detail)
                 elif r.status_code == 429:
+                    if "request too large" in detail.lower():
+                        raise TooLong(detail)
                     problem = f"rate limit: {detail}"
                     wait = _retry_after(r, wait)
                     if wait > LONGEST_WAIT or re.search(r"per[ -]?day|daily|\b[TR]PD\b", detail, re.I):
@@ -161,7 +162,7 @@ def _retry_after(response, default: float) -> float:
         return default
 
 
-def parse_reply(reply: str) -> dict[str, str]:
+def parse_reply(reply: str) -> dict:
     """Read the JSON object out of a reply, ignoring reasoning and code fences."""
     reply = re.sub(r"<think>.*?</think>", "", reply, flags=re.S)
     start, end = reply.find("{"), reply.rfind("}")
@@ -171,7 +172,7 @@ def parse_reply(reply: str) -> dict[str, str]:
         raise BadReply("the reply was not valid JSON") from e
     if not isinstance(data, dict):
         raise BadReply("the reply was not a JSON object")
-    return {str(k): v for k, v in data.items() if isinstance(v, str)}
+    return data
 
 
 class ArgosProvider:
@@ -179,6 +180,7 @@ class ArgosProvider:
 
     name = "argos"
     keeps_markup = False
+    batch_characters = 3500
     tokens = 0
 
     def __init__(self, source_code: str | None, target_code: str | None, cache=None, say=print):
