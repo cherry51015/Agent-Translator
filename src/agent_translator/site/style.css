@@ -145,6 +145,15 @@ button, select, input { font: inherit; color: inherit; }
 .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 .drop:hover, .drop.over, .drop:focus-within { background: #efe5f4; border-color: var(--plum); }
 .drop:focus-within { outline: 3px solid var(--plum); outline-offset: 3px; }
+.samples { border: 0; padding: 0; margin: 0 0 26px; min-width: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.samples legend { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.samples button {
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; text-align: left; cursor: pointer; line-height: 1.35;
+  background: none; border: 1px solid var(--pine); border-radius: 6px; transition: background 0.2s;
+}
+.samples span { font-size: 14px; color: #3d5548; }
+.samples button:hover { background: rgb(203 179 232 / 0.4); }
+.samples button[aria-pressed="true"] { background: var(--lilac); }
 .row { display: flex; gap: 20px; align-items: end; justify-content: space-between; }
 .field { display: grid; gap: 6px; font-weight: 600; font-size: 15px; flex: 1; }
 .field select, .field input {
@@ -183,6 +192,7 @@ footer { display: flex; flex-wrap: wrap; gap: 10px 32px; justify-content: space-
   .block td + td, .block td:not(:last-child) { min-width: 118px; }
   .agents ol { gap: 48px; }
   .agents svg { height: 250px; }
+  .samples { grid-template-columns: 1fr; }
   .row { flex-wrap: wrap; }
   .row .pill { width: 100%; text-align: center; }
 }

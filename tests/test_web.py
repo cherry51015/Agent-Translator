@@ -1,6 +1,7 @@
 import base64
 import io
 import os
+import re
 import time
 import zipfile
 
@@ -210,3 +211,11 @@ def test_browsers_always_check_for_a_newer_page(site):
     for path in ("/", "/app.js", "/style.css"):
         reply = site.get(path)
         assert reply.status_code == 200 and reply.headers["cache-control"] == "no-cache"
+
+
+def test_every_sample_on_the_page_fits_the_free_limits(site):
+    names = re.findall(r'data-sample="([^"]+)"', site.get("/").text)
+    assert len(names) == 3
+    for name in names:
+        reply = site.get(f"/samples/{name}")
+        assert finish(site, send(site, reply.content))[1]["state"] == "done", name

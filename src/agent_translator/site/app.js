@@ -124,7 +124,8 @@ function paint(node, fill) {
 
 function writeParagraph(box, block, pictures) {
   const p = el("p");
-  writeRuns(p, block.runs);
+  // Titles and headings already have their own size on this page.
+  writeRuns(p, block.kind === "text" ? block.runs : block.runs.map((run) => ({ ...run, size: null })));
   if (block.align) p.style.textAlign = block.align;
   if (block.line) { p.style.borderBottom = `2px solid ${block.line}`; p.style.paddingBottom = "6px"; }
   if (block.fill) { paint(p, block.fill); p.style.padding = "8px 12px"; }
@@ -368,13 +369,32 @@ function clearError() {
   status.textContent = "Press Translate to try again.";
 }
 $("key").addEventListener("input", clearError);
+const samples = document.querySelectorAll("[data-sample]");
 function showFile() {
   if (!file.files.length) return;
   clearError();
+  samples.forEach((b) => b.setAttribute("aria-pressed", b.dataset.sample === file.files[0].name));
   $("file-name").textContent = file.files[0].name;
   $("file-hint").textContent = "Choose another file";
 }
 file.addEventListener("change", showFile);
+
+// A sample is put into the form like any other file. The agents translate it live.
+for (const button of samples)
+  button.addEventListener("click", async () => {
+    try {
+      const reply = await fetch(`samples/${button.dataset.sample}`);
+      if (!reply.ok) throw new Error();
+      const chosen = new DataTransfer();
+      chosen.items.add(new File([await reply.blob()], button.dataset.sample));
+      file.files = chosen.files;
+      showFile();
+      if (!$("start").disabled) status.textContent = "Now choose a language and press Translate.";
+    } catch {
+      status.textContent = "This sample could not be loaded. Please try again.";
+      status.classList.add("bad");
+    }
+  });
 for (const name of ["dragenter", "dragover"]) drop.addEventListener(name, (e) => { e.preventDefault(); drop.classList.add("over"); });
 for (const name of ["dragleave", "drop"]) drop.addEventListener(name, () => drop.classList.remove("over"));
 drop.addEventListener("drop", (e) => {
@@ -386,7 +406,7 @@ fetch("api/info").then((r) => (r.ok ? r.json() : Promise.reject())).then((info) 
   for (const language of info.languages) $("target").append(new Option(language));
   $("key-box").hidden = !info.limited;
   $("file-hint").textContent = info.limited
-    ? `or choose a file, in English, up to ${info.free_paragraphs} short paragraphs`
+    ? `or choose a file, in English, up to ${info.free_paragraphs} paragraphs`
     : "or choose a file, in English";
 }).catch(() => {
   status.textContent = "The translator is not running right now. The example above still works.";

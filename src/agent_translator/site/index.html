@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@800&family=Archivo:wdth,wght@100..125,400..900&family=Cormorant:ital,wght@0,500;0,600;1,500&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#translate">Skip to the translator</a>
@@ -86,8 +86,14 @@
       <label class="drop" id="drop">
         <input type="file" id="file" accept=".docx" required>
         <strong id="file-name">Drop a .docx here</strong>
-        <span id="file-hint">or choose a file, in English, up to 14 short paragraphs</span>
+        <span id="file-hint">or choose a file, in English, up to 60 paragraphs</span>
       </label>
+      <fieldset class="samples">
+        <legend>No document ready? Pick one of these</legend>
+        <button type="button" data-sample="coffee_brewing.docx"><b>Coffee brewing guide</b><span>Flow chart, bar chart, table and lists</span></button>
+        <button type="button" data-sample="urban_green_infrastructure.docx"><b>Urban green report</b><span>3 pages with colours, tables and charts</span></button>
+        <button type="button" data-sample="honey_bees.docx"><b>Honey bee article</b><span>Short and quick</span></button>
+      </fieldset>
       <div class="row">
         <label class="field">Translate into
           <select id="target"></select>
@@ -124,6 +130,6 @@
   <p>Built with CrewAI and open-weight models.</p>
   <a href="https://github.com/cherry51015/Agent-Translator">Source on GitHub</a>
 </footer>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

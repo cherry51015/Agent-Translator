@@ -117,10 +117,11 @@ Open http://localhost:8000. You can:
 
 - **Explore an example.** Point at a paragraph to find its partner, or at a term to see it on both pages.
 - **Click a flower.** A honey bee flies to it, it blooms, and you see what that agent really did.
+- **Pick a sample document.** Choose one of three and watch the agents translate it live.
 - **Translate your own file.** A daisy gains petals as the work gets done. Then you download the Word file.
 
-The website runs on my free key, so I set limits: 14 paragraphs per document, 3 documents per visitor
-and 15 per day. Visitors can use their own free key for longer documents. If the limits run out, the
+The website runs on my free key, so I set limits: 60 paragraphs and 6,000 characters per document,
+3 documents per visitor and 15 per day. Visitors can use their own free key for longer documents. If the limits run out, the
 offline model takes over. On your own computer, put `OWNER_MODE=1` in `.env` to turn the limits off.
 Uploaded files are deleted after about an hour, the next time someone opens the page.
 
